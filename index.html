@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiology Technician Exam - Module 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        .pulse-once {
+            animation: pulse 0.3s ease-out;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .option-button {
+            transition: all 0.3s ease;
+        }
+        
+        .option-button:hover:not(:disabled) {
+            transform: translateX(8px);
+        }
+        
+        .correct-answer {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-color: #059669;
+            color: white;
+        }
+        
+        .incorrect-answer {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-color: #dc2626;
+            color: white;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .safety-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .equipment-badge {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        
+        .positioning-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .professional-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto">
+   <div class="min-h-full" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><!-- Welcome Screen -->
+    <div id="welcomeScreen" class="flex items-center justify-center min-h-full px-4 py-12">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full fade-in">
+      <div class="text-center">
+       <div class="text-6xl mb-6">
+        ⚡
+       </div>
+       <h1 id="mainTitle" class="text-4xl font-bold mb-2" style="color: #10b981;">Radiology Technician Exam</h1>
+       <p id="moduleName" class="text-2xl font-semibold mb-2" style="color: #059669;">Module 3</p>
+       <p id="subtitle" class="text-lg mb-8 text-gray-600">AIIMS Special - Safety, Equipment &amp; Professional Practice</p>
+       <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6 mb-8">
+        <h2 class="text-2xl font-semibold mb-4" style="color: #10b981;">📋 Module Details</h2>
+        <div class="space-y-3 text-left">
+         <p class="text-lg"><span class="font-semibold">📝 Total Questions:</span> 100</p>
+         <p class="text-lg"><span class="font-semibold">☢️ Radiation Safety:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">🔧 Equipment &amp; QC:</span> 25 questions</p>
+         <p class="text-lg"><span class="font-semibold">📐 Advanced Positioning:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">👨‍⚕️ Professional Practice:</span> 15 questions</p>
+         <p class="text-lg"><span class="font-semibold">⏱️ Time:</span> Self-paced</p>
+         <p class="text-lg"><span class="font-semibold">✅ Passing Score:</span> 70%</p>
+        </div>
+       </div><button onclick="startQuiz()" class="w-full text-white font-bold py-4 px-8 rounded-xl text-xl shadow-lg hover:shadow-xl transition-all duration-300 pulse-once glow-effect" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"> Start Module 3 🚀 </button>
+      </div>
+     </div>
+    </div><!-- Quiz Screen -->
+    <div id="quizScreen" class="hidden px-4 py-8">
+     <div class="max-w-4xl mx-auto"><!-- Progress Bar -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+       <div class="flex justify-between items-center mb-3">
+        <div><span class="font-semibold text-lg" style="color: #10b981;">Progress</span> <span id="categoryBadge" class="ml-3 category-badge"></span>
+        </div><span class="font-bold text-lg" style="color: #059669;"><span id="currentQ">1</span> / 100</span>
+       </div>
+       <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+        <div id="progressBar" class="progress-bar h-4 rounded-full" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); width: 1%;"></div>
+       </div>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3 text-xs font-semibold"><span class="text-red-600">☢️ Safety: <span id="safetyCount">0</span>/30</span> <span class="text-blue-600">🔧 Equipment: <span id="equipmentCount">0</span>/25</span> <span class="text-green-600">📐 Positioning: <span id="positioningCount">0</span>/30</span> <span class="text-orange-600">👨‍⚕️ Practice: <span id="professionalCount">0</span>/15</span>
+       </div>
+      </div><!-- Question Card -->
+      <div class="bg-white rounded-2xl shadow-2xl p-8 mb-6 slide-in">
+       <div class="mb-6"><span class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;"> Question <span id="questionNum">1</span> </span>
+        <h2 id="questionText" class="text-2xl font-bold" style="color: #1f2937;">Question will appear here</h2>
+       </div>
+       <div id="optionsContainer" class="space-y-4"><!-- Options will be inserted here -->
+       </div>
+       <div id="feedback" class="hidden mt-6 p-4 rounded-xl"></div><button id="nextBtn" onclick="nextQuestion()" class="hidden mt-6 w-full text-white font-bold py-4 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"> Next Question → </button>
+      </div>
+     </div>
+    </div><!-- Results Screen -->
+    <div id="resultsScreen" class="hidden px-4 py-12">
+     <div class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 fade-in">
+       <div class="text-center mb-8">
+        <div id="resultEmoji" class="text-8xl mb-6">
+         🎉
+        </div>
+        <h1 class="text-4xl font-bold mb-4" style="color: #10b981;">Module 3 Complete!</h1>
+        <div class="text-6xl font-bold mb-6" style="color: #059669;">
+         <span id="finalScore">0</span>/100
+        </div>
+        <div class="text-2xl mb-8" style="color: #10b981;">
+         <span id="percentage">0</span>%
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-green-50 rounded-2xl p-6 text-center">
+         <div class="text-4xl mb-2">
+          ✅
+         </div>
+         <div class="text-3xl font-bold text-green-600" id="correctCount">
+          0
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Correct
+         </div>
+        </div>
+        <div class="bg-red-50 rounded-2xl p-6 text-center">
+         <div class="text-4xl mb-2">
+          ❌
+         </div>
+         <div class="text-3xl font-bold text-red-600" id="incorrectCount">
+          0
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Incorrect
+         </div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-6 text-center">
+         <div class="text-4xl mb-2">
+          📊
+         </div>
+         <div class="text-3xl font-bold" style="color: #059669;" id="resultStatus">
+          Pass
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Status
+         </div>
+        </div>
+       </div><!-- Category Breakdown -->
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-red-800 mb-3">☢️ Radiation Safety</h3>
+         <div class="text-3xl font-bold text-red-600">
+          <span id="safetyScore">0</span>/30
+         </div>
+         <div class="text-lg text-red-700 mt-2">
+          <span id="safetyPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-blue-800 mb-3">🔧 Equipment &amp; QC</h3>
+         <div class="text-3xl font-bold text-blue-600">
+          <span id="equipmentScore">0</span>/25
+         </div>
+         <div class="text-lg text-blue-700 mt-2">
+          <span id="equipmentPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-green-800 mb-3">📐 Advanced Positioning</h3>
+         <div class="text-3xl font-bold text-green-600">
+          <span id="positioningScore">0</span>/30
+         </div>
+         <div class="text-lg text-green-700 mt-2">
+          <span id="positioningPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-orange-800 mb-3">👨‍⚕️ Professional Practice</h3>
+         <div class="text-3xl font-bold text-orange-600">
+          <span id="professionalScore">0</span>/15
+         </div>
+         <div class="text-lg text-orange-700 mt-2">
+          <span id="professionalPercentage">0</span>%
+         </div>
+        </div>
+       </div><!-- Answer Key -->
+       <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6 mb-8">
+        <h2 class="text-2xl font-bold mb-6 text-center" style="color: #10b981;">📝 Answer Key</h2>
+        <div id="answerKey" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3"><!-- Answer key will be inserted here -->
+        </div>
+       </div><button onclick="restartQuiz()" class="w-full text-white font-bold py-4 px-8 rounded-xl text-xl shadow-lg hover:shadow-xl transition-all duration-300" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"> Retake Module 3 🔄 </button>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <div class="text-center py-8 px-4">
+     <p id="creatorText" class="text-white text-lg font-semibold drop-shadow-lg">Created by Soumya Prakash Sarangi, Radiographer, VIMSAR Burla</p>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Radiology Technician Exam",
+            module_name: "Module 3",
+            subtitle: "AIIMS Special - Safety, Equipment & Professional Practice",
+            creator_text: "Created by Soumya Prakash Sarangi, Radiographer, VIMSAR Burla"
+        };
+
+        // Categories: S=Safety(30), E=Equipment(25), P=Positioning(30), R=Professional(15)
+        const questions = [
+            // RADIATION SAFETY (30 questions)
+            { q: "What are the three cardinal principles of radiation protection?", options: ["Speed, distance, angle", "Time, distance, shielding", "kVp, mAs, collimation", "Filtration, compression, grid"], answer: 1, category: 'S' },
+            { q: "What is the annual dose limit for occupational exposure?", options: ["20 mSv", "50 mSv", "100 mSv", "150 mSv"], answer: 1, category: 'S' },
+            { q: "What is the dose limit for pregnant radiation workers?", options: ["1 mSv for entire pregnancy", "5 mSv per month", "10 mSv per trimester", "Same as regular workers"], answer: 0, category: 'S' },
+            { q: "What does TLD stand for?", options: ["Total Limiting Dosimeter", "Thermoluminescent Dosimeter", "Time Limited Device", "Tissue Level Detector"], answer: 1, category: 'S' },
+            { q: "Where should a personal dosimeter be worn?", options: ["Outside lead apron at collar level", "Inside pocket", "On the belt", "On the wrist"], answer: 0, category: 'S' },
+            { q: "What is the minimum lead equivalence for protective aprons?", options: ["0.25 mm Pb", "0.5 mm Pb", "1.0 mm Pb", "2.0 mm Pb"], answer: 1, category: 'S' },
+            { q: "What is the inverse square law formula?", options: ["I1/I2 = D1²/D2²", "I1/I2 = D2²/D1²", "I1/I2 = D1/D2", "I1 = I2 × D²"], answer: 1, category: 'S' },
+            { q: "If you double the distance from radiation source, intensity becomes:", options: ["Half", "One-quarter", "One-third", "Same"], answer: 1, category: 'S' },
+            { q: "What is the primary source of scatter radiation?", options: ["X-ray tube", "Patient's body", "Image receptor", "Grid"], answer: 1, category: 'S' },
+            { q: "What thickness of lead is required for shielding in X-ray room walls?", options: ["0.5 mm", "1.0 mm", "1.5-2.0 mm", "3.0 mm"], answer: 2, category: 'S' },
+            { q: "What is the purpose of the dead man switch in fluoroscopy?", options: ["Emergency stop", "Automatic exposure control", "Continuous pressure required for activation", "Reset function"], answer: 2, category: 'S' },
+            { q: "What is the maximum permissible fluoroscopy exposure rate?", options: ["5 R/min", "10 R/min", "10 R/min at tabletop", "20 R/min"], answer: 2, category: 'S' },
+            { q: "Which radiation quantity accounts for biological effect?", options: ["Exposure (Roentgen)", "Absorbed dose (Gray)", "Equivalent dose (Sievert)", "Activity (Becquerel)"], answer: 2, category: 'S' },
+            { q: "What is the most radiosensitive phase of cell cycle?", options: ["G1 phase", "S phase", "G2 and M phase", "G0 phase"], answer: 2, category: 'S' },
+            { q: "What is the fetal dose threshold for deterministic effects?", options: ["10 mGy", "50 mGy", "100 mGy", "500 mGy"], answer: 2, category: 'S' },
+            { q: "What is the recommended distance for staff during mobile radiography?", options: ["1 meter", "2 meters minimum (6 feet)", "5 meters", "10 meters"], answer: 1, category: 'S' },
+            { q: "Which organ is most radiosensitive?", options: ["Brain", "Liver", "Bone marrow and lymphocytes", "Muscle"], answer: 2, category: 'S' },
+            { q: "What is the purpose of tube housing?", options: ["Cool the tube", "Reduce leakage radiation", "Increase tube life", "Focus the beam"], answer: 1, category: 'S' },
+            { q: "What is the maximum leakage radiation allowed from tube housing?", options: ["50 mR/hr at 1 meter", "100 mR/hr at 1 meter", "200 mR/hr at 1 meter", "No limit"], answer: 1, category: 'S' },
+            { q: "What type of radiation is most dangerous internally?", options: ["Alpha particles", "Beta particles", "Gamma rays", "X-rays"], answer: 0, category: 'S' },
+            { q: "What is the half-value layer (HVL)?", options: ["Thickness reducing intensity by 25%", "Thickness reducing intensity by 50%", "Thickness reducing intensity by 75%", "Complete absorption thickness"], answer: 1, category: 'S' },
+            { q: "What is the minimum HVL for 70 kVp X-ray beam?", options: ["1.5 mm Al", "2.3 mm Al", "2.5 mm Al", "3.0 mm Al"], answer: 1, category: 'S' },
+            { q: "What is the purpose of added filtration?", options: ["Increase tube output", "Remove low-energy photons", "Focus the beam", "Cool the anode"], answer: 1, category: 'S' },
+            { q: "What is cumulative effective dose formula for radiation workers?", options: ["10 mSv × age", "Age in years × 10 mSv", "50 mSv × years worked", "100 mSv total"], answer: 1, category: 'S' },
+            { q: "What is controlled area in radiation safety?", options: ["Area with dose >0.1 mSv/week", "Area with dose >0.3 mSv/week", "X-ray room only", "Waiting area"], answer: 1, category: 'S' },
+            { q: "What is the minimum age for radiation workers?", options: ["16 years", "18 years", "21 years", "25 years"], answer: 1, category: 'S' },
+            { q: "What shielding is required for the control booth?", options: ["Glass only", "Lead glass and lead-lined walls", "Concrete only", "No shielding needed"], answer: 1, category: 'S' },
+            { q: "What is the dose rate at 1 meter from 1 R exposure at 50 cm?", options: ["0.25 R", "0.5 R", "2 R", "4 R"], answer: 0, category: 'S' },
+            { q: "What is the main concern with repeated fluoroscopy at same site?", options: ["Equipment damage", "Skin injury/radiation burn", "Image quality loss", "Tube failure"], answer: 1, category: 'S' },
+            { q: "What is the most effective way to reduce patient dose?", options: ["Increase kVp", "Collimation and proper technique", "Faster image receptor", "All of the above"], answer: 3, category: 'S' },
+            
+            // EQUIPMENT & QUALITY CONTROL (25 questions)
+            { q: "What is the primary purpose of quality control in radiology?", options: ["Save money", "Ensure consistent image quality and safety", "Reduce workload", "Increase speed"], answer: 1, category: 'E' },
+            { q: "How often should routine QC tests be performed on X-ray equipment?", options: ["Daily", "Weekly", "Monthly", "Annually"], answer: 0, category: 'E' },
+            { q: "What is the acceptable kVp accuracy range?", options: ["±2%", "±5%", "±10%", "±15%"], answer: 1, category: 'E' },
+            { q: "What is the acceptable timer accuracy?", options: ["±2%", "±5%", "±10%", "±20%"], answer: 1, category: 'E' },
+            { q: "What test is used to check X-ray beam alignment?", options: ["Penetrometer", "Collimator test tool", "Densitometer", "Sensitometer"], answer: 1, category: 'E' },
+            { q: "What is the maximum allowable misalignment of X-ray beam to light field?", options: ["±1% of SID", "±2% of SID", "±5% of SID", "±10% of SID"], answer: 1, category: 'E' },
+            { q: "What device measures X-ray tube output?", options: ["Dosimeter", "Ionization chamber", "Geiger counter", "Scintillation detector"], answer: 1, category: 'E' },
+            { q: "What is the focal spot size check method?", options: ["Visual inspection", "Star pattern or pinhole camera", "Ruler measurement", "Densitometry"], answer: 1, category: 'E' },
+            { q: "What is the acceptable reproducibility of X-ray output?", options: ["Within 2%", "Within 5%", "Within 10%", "Within 20%"], answer: 1, category: 'E' },
+            { q: "What is linearity in X-ray equipment?", options: ["Straight tube", "Consistent output for different mAs stations", "Consistent kVp", "Collimation accuracy"], answer: 1, category: 'E' },
+            { q: "How often should automatic exposure control (AEC) be calibrated?", options: ["Daily", "Weekly", "Quarterly", "Annually or after service"], answer: 3, category: 'E' },
+            { q: "What phantom is used for mammography QC?", options: ["Water phantom", "Acrylic phantom with test objects", "Aluminum step wedge", "No phantom needed"], answer: 1, category: 'E' },
+            { q: "What is the acceptable range for processor temperature?", options: ["±0.5°F", "±1°F", "±3°F", "±5°F"], answer: 0, category: 'E' },
+            { q: "What is a sensitometer used for?", options: ["Measure radiation", "Produce consistent exposure on film for QC", "Measure film density", "Check collimation"], answer: 1, category: 'E' },
+            { q: "What is a densitometer used for?", options: ["Measure X-ray output", "Measure optical density of film", "Measure kVp", "Measure filtration"], answer: 1, category: 'E' },
+            { q: "What causes quantum mottle in digital imaging?", options: ["Too much radiation", "Insufficient photons (underexposure)", "Overexposure", "Grid problems"], answer: 1, category: 'E' },
+            { q: "What is detective quantum efficiency (DQE)?", options: ["Speed of detector", "Efficiency of detector in converting X-rays to image", "Size of detector", "Cost of detector"], answer: 1, category: 'E' },
+            { q: "What is grid ratio?", options: ["Height of lead strips to distance between them", "Width to length", "Thickness of interspace", "Number of lines per cm"], answer: 0, category: 'E' },
+            { q: "What causes grid cutoff?", options: ["Correct alignment", "Improper grid alignment or positioning", "High kVp", "Low mAs"], answer: 1, category: 'E' },
+            { q: "What is spatial resolution measured in?", options: ["Millimeters", "Line pairs per millimeter (lp/mm)", "Density units", "Gray levels"], answer: 1, category: 'E' },
+            { q: "What is the purpose of flat field correction in digital radiography?", options: ["Focus beam", "Correct for detector non-uniformity", "Increase contrast", "Reduce dose"], answer: 1, category: 'E' },
+            { q: "What is dead pixel in digital detector?", options: ["Overexposed pixel", "Non-functioning detector element", "High dose pixel", "Grid line"], answer: 1, category: 'E' },
+            { q: "What is the primary advantage of computed radiography (CR)?", options: ["Higher resolution than film", "Reusable imaging plate", "No radiation needed", "Faster than DR"], answer: 1, category: 'E' },
+            { q: "What is the purpose of histogram analysis in digital imaging?", options: ["Color correction", "Automatic exposure recognition and image optimization", "Noise reduction", "Compression"], answer: 1, category: 'E' },
+            { q: "What is DICOM?", options: ["Type of X-ray tube", "Digital Imaging and Communications in Medicine standard", "Dosimeter", "Quality control test"], answer: 1, category: 'E' },
+            
+            // ADVANCED POSITIONING (30 questions)
+            { q: "What is the central ray angle for AP axial lordotic chest?", options: ["0 degrees", "15-20 degrees cephalad", "15-20 degrees caudad", "45 degrees"], answer: 1, category: 'P' },
+            { q: "What is the patient position for Stenvers view?", options: ["AP skull", "Lateral skull", "Posterior profile (petrous bone)", "PA skull"], answer: 2, category: 'P' },
+            { q: "What is the central ray for lateral skull radiograph?", options: ["Nasion", "2 inches above EAM", "Glabella", "Vertex"], answer: 1, category: 'P' },
+            { q: "What breathing technique is used for thoracic spine?", options: ["Suspended respiration", "Shallow breathing technique", "Deep inspiration", "No breathing instruction"], answer: 1, category: 'P' },
+            { q: "What is the central ray angle for AP axial coccyx?", options: ["0 degrees", "10 degrees caudad", "10 degrees cephalad", "30 degrees caudad"], answer: 1, category: 'P' },
+            { q: "What position demonstrates the left kidney during IVP?", options: ["Supine", "RPO (right posterior oblique)", "LPO", "Prone"], answer: 1, category: 'P' },
+            { q: "What is Swimmer's view used for?", options: ["Shoulder", "Cervicothoracic junction (C7-T1)", "Swimming injuries", "Humerus"], answer: 1, category: 'P' },
+            { q: "What is the central ray for AP oblique sacroiliac joints?", options: ["Perpendicular", "25-30 degrees cephalad to ASIS", "15 degrees caudad", "45 degrees"], answer: 1, category: 'P' },
+            { q: "What is the patient obliquity for cervical spine obliques?", options: ["15 degrees", "30 degrees", "45 degrees", "60 degrees"], answer: 2, category: 'P' },
+            { q: "What is the central ray entrance point for lateral skull?", options: ["Nasion", "2 inches above EAM", "Acanthion", "Outer canthus"], answer: 1, category: 'P' },
+            { q: "What is Caldwell view used for?", options: ["Mandible", "Frontal and ethmoid sinuses", "Maxillary sinuses", "Mastoids"], answer: 1, category: 'P' },
+            { q: "What is the central ray angle for Caldwell view?", options: ["0 degrees", "15 degrees caudad", "23 degrees caudad (to OML)", "30 degrees cephalad"], answer: 2, category: 'P' },
+            { q: "What is Waters view used for?", options: ["Frontal sinuses", "Maxillary sinuses and facial bones", "Ethmoid sinuses", "Sphenoid sinuses"], answer: 1, category: 'P' },
+            { q: "What is the OML angle to IR for Waters view?", options: ["Perpendicular", "37 degrees", "45 degrees", "60 degrees"], answer: 1, category: 'P' },
+            { q: "What is Towne/AP axial skull used to demonstrate?", options: ["Frontal bone", "Occipital bone and dorsum sellae", "Facial bones", "Nasal bones"], answer: 1, category: 'P' },
+            { q: "What is the central ray angle for Towne view?", options: ["0 degrees", "15 degrees", "30 degrees caudad to OML", "45 degrees"], answer: 2, category: 'P' },
+            { q: "What is the correct positioning for mortise view of ankle?", options: ["AP", "15-20 degrees internal rotation", "45 degrees external rotation", "Lateral"], answer: 1, category: 'P' },
+            { q: "What is Judet view used for?", options: ["Hip joint", "Acetabulum", "Sacrum", "Lumbar spine"], answer: 1, category: 'P' },
+            { q: "What are the obliquity angles for Judet views?", options: ["15 degrees", "30 degrees", "45 degrees (both anterior and posterior obliques)", "60 degrees"], answer: 2, category: 'P' },
+            { q: "What is the scapular Y view used for?", options: ["Scapula fracture", "Shoulder dislocation", "Clavicle", "Ribs"], answer: 1, category: 'P' },
+            { q: "What is the patient obliquity for scapular Y view?", options: ["15 degrees", "30 degrees", "45-60 degrees", "90 degrees"], answer: 2, category: 'P' },
+            { q: "What is the Neer view used for?", options: ["Elbow", "Shoulder impingement", "Wrist", "Hip"], answer: 1, category: 'P' },
+            { q: "What is the West Point view used to demonstrate?", options: ["Clavicle", "Anteroinferior glenoid rim (Bankart lesion)", "Acromion", "Coracoid process"], answer: 1, category: 'P' },
+            { q: "What is the correct positioning for Grashey view?", options: ["AP shoulder", "True AP shoulder (35-45 degrees oblique)", "Lateral shoulder", "Axial shoulder"], answer: 1, category: 'P' },
+            { q: "What is the central ray for AP hip?", options: ["ASIS", "Greater trochanter", "Femoral neck (1-2 inches below inguinal crease)", "Iliac crest"], answer: 2, category: 'P' },
+            { q: "What is the central ray angle for axial calcaneus?", options: ["Perpendicular", "20 degrees", "40 degrees cephalad to foot", "60 degrees"], answer: 2, category: 'P' },
+            { q: "What is the hand position for Brewerton view?", options: ["Supinated", "Pronated", "Fingers flexed, dorsum on IR, 45 degrees from vertical", "Lateral"], answer: 2, category: 'P' },
+            { q: "What breathing instruction for lateral sternum?", options: ["Full inspiration", "Full expiration and suspended", "Normal breathing", "Shallow breathing"], answer: 1, category: 'P' },
+            { q: "What is the correct SID for lateral cervical spine?", options: ["40 inches", "60-72 inches to reduce magnification", "100 inches", "Any distance"], answer: 1, category: 'P' },
+            { q: "What anatomical landmark corresponds to L2-L3?", options: ["Xiphoid process", "Inferior costal margin", "Umbilicus", "Iliac crest"], answer: 2, category: 'P' },
+            
+            // PROFESSIONAL PRACTICE (15 questions)
+            { q: "What is the principle of informed consent?", options: ["Doctor decides everything", "Patient understands and agrees to procedure", "Family decides", "No consent needed"], answer: 1, category: 'R' },
+            { q: "What is the legal term for touching a patient without consent?", options: ["Negligence", "Battery", "Malpractice", "Assault"], answer: 1, category: 'R' },
+            { q: "What is professional negligence called?", options: ["Battery", "Assault", "Malpractice", "Fraud"], answer: 2, category: 'R' },
+            { q: "What does HIPAA protect?", options: ["Hospital equipment", "Patient privacy and health information", "Staff rights", "Insurance claims"], answer: 1, category: 'R' },
+            { q: "What is the first action if patient falls during procedure?", options: ["Help patient up immediately", "Leave to get help", "Stay with patient, call for help, assess", "Complete the exam first"], answer: 2, category: 'R' },
+            { q: "What is proper patient identification method?", options: ["Ask patient name", "Two identifiers: name and DOB/ID number", "Room number", "Assume if in correct room"], answer: 1, category: 'R' },
+            { q: "What is standard precaution in infection control?", options: ["Treat some patients as infected", "Treat all blood and body fluids as potentially infectious", "Only use with known infections", "Not necessary"], answer: 1, category: 'R' },
+            { q: "What should be done with contaminated needles?", options: ["Recap before disposal", "Dispose in sharps container without recapping", "Throw in regular trash", "Reuse after cleaning"], answer: 1, category: 'R' },
+            { q: "What is the correct order for donning PPE?", options: ["Mask, gown, gloves", "Gown, mask, gloves", "Gloves, gown, mask", "Any order"], answer: 1, category: 'R' },
+            { q: "What is the correct order for removing PPE?", options: ["Mask, gown, gloves", "Gloves, gown, mask", "Gown, gloves, mask", "Any order"], answer: 1, category: 'R' },
+            { q: "What is medical asepsis?", options: ["Complete sterility", "Reduction of microorganisms (clean technique)", "Surgical sterility", "No precautions"], answer: 1, category: 'R' },
+            { q: "What is surgical asepsis?", options: ["Clean technique", "Complete elimination of microorganisms (sterile technique)", "Handwashing only", "Standard precautions"], answer: 1, category: 'R' },
+            { q: "What is the proper technique for handwashing?", options: ["Quick rinse", "20 seconds with soap and water", "Hand sanitizer only", "5 seconds"], answer: 1, category: 'R' },
+            { q: "What is the professional code of ethics based on?", options: ["Hospital policy only", "Patient rights, confidentiality, professional conduct", "Personal beliefs", "Legal requirements only"], answer: 1, category: 'R' },
+            { q: "What should be documented in patient records?", options: ["Only positive findings", "All relevant information: procedure, technique, patient condition", "Nothing required", "Only if abnormal"], answer: 1, category: 'R' }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let safetyScore = 0, equipmentScore = 0, positioningScore = 0, professionalScore = 0;
+        let safetyAnswered = 0, equipmentAnswered = 0, positioningAnswered = 0, professionalAnswered = 0;
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('mainTitle');
+            const moduleName = document.getElementById('moduleName');
+            const subtitle = document.getElementById('subtitle');
+            const creatorText = document.getElementById('creatorText');
+            
+            if (mainTitle) {
+                mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            }
+            if (moduleName) {
+                moduleName.textContent = config.module_name || defaultConfig.module_name;
+            }
+            if (subtitle) {
+                subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            }
+            if (creatorText) {
+                creatorText.textContent = config.creator_text || defaultConfig.creator_text;
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionNum').textContent = currentQuestion + 1;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('questionText').textContent = q.q;
+            document.getElementById('progressBar').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            
+            // Update category badge
+            const categoryBadge = document.getElementById('categoryBadge');
+            const badges = {
+                'S': { text: '☢️ Radiation Safety', class: 'safety-badge' },
+                'E': { text: '🔧 Equipment & QC', class: 'equipment-badge' },
+                'P': { text: '📐 Positioning', class: 'positioning-badge' },
+                'R': { text: '👨‍⚕️ Professional', class: 'professional-badge' }
+            };
+            categoryBadge.textContent = badges[q.category].text;
+            categoryBadge.className = 'category-badge ' + badges[q.category].class;
+            
+            // Update counters
+            document.getElementById('safetyCount').textContent = safetyAnswered;
+            document.getElementById('equipmentCount').textContent = equipmentAnswered;
+            document.getElementById('positioningCount').textContent = positioningAnswered;
+            document.getElementById('professionalCount').textContent = professionalAnswered;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-button w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-green-400 transition-all duration-300 font-semibold text-lg';
+                button.innerHTML = `<span class="inline-block w-8 h-8 rounded-full text-white text-center leading-8 mr-3" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">${String.fromCharCode(65 + index)}</span>${option}`;
+                button.onclick = () => selectAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function selectAnswer(selected, button) {
+            const q = questions[currentQuestion];
+            const optionsContainer = document.getElementById('optionsContainer');
+            const buttons = optionsContainer.querySelectorAll('button');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            userAnswers[currentQuestion] = selected;
+            
+            // Update category scores
+            const isCorrect = selected === q.answer;
+            switch(q.category) {
+                case 'S': 
+                    safetyAnswered++; 
+                    if (isCorrect) safetyScore++; 
+                    break;
+                case 'E': 
+                    equipmentAnswered++; 
+                    if (isCorrect) equipmentScore++; 
+                    break;
+                case 'P': 
+                    positioningAnswered++; 
+                    if (isCorrect) positioningScore++; 
+                    break;
+                case 'R': 
+                    professionalAnswered++; 
+                    if (isCorrect) professionalScore++; 
+                    break;
+            }
+            
+            if (isCorrect) {
+                score++;
+                button.classList.add('correct-answer');
+                button.classList.remove('border-gray-200');
+                showFeedback('✅ Correct! Well done!', 'bg-green-100 text-green-800');
+            } else {
+                button.classList.add('incorrect-answer');
+                button.classList.remove('border-gray-200');
+                buttons[q.answer].classList.add('correct-answer');
+                buttons[q.answer].classList.remove('border-gray-200');
+                showFeedback('❌ Incorrect. The correct answer is highlighted in green.', 'bg-red-100 text-red-800');
+            }
+            
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function showFeedback(message, className) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = 'mt-6 p-4 rounded-xl font-semibold ' + className;
+            feedback.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            const passed = percentage >= 70;
+            
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('percentage').textContent = percentage;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = questions.length - score;
+            document.getElementById('resultStatus').textContent = passed ? 'Pass ✅' : 'Fail ❌';
+            document.getElementById('resultEmoji').textContent = passed ? '🎉' : '📚';
+            
+            // Category scores
+            document.getElementById('safetyScore').textContent = safetyScore;
+            document.getElementById('safetyPercentage').textContent = Math.round((safetyScore / 30) * 100);
+            
+            document.getElementById('equipmentScore').textContent = equipmentScore;
+            document.getElementById('equipmentPercentage').textContent = Math.round((equipmentScore / 25) * 100);
+            
+            document.getElementById('positioningScore').textContent = positioningScore;
+            document.getElementById('positioningPercentage').textContent = Math.round((positioningScore / 30) * 100);
+            
+            document.getElementById('professionalScore').textContent = professionalScore;
+            document.getElementById('professionalPercentage').textContent = Math.round((professionalScore / 15) * 100);
+            
+            const answerKey = document.getElementById('answerKey');
+            answerKey.innerHTML = '';
+            
+            const categoryEmojis = { 'S': '☢️', 'E': '🔧', 'P': '📐', 'R': '👨‍⚕️' };
+            
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.answer;
+                
+                const answerDiv = document.createElement('div');
+                answerDiv.className = `p-3 rounded-lg text-center font-bold ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+                answerDiv.innerHTML = `
+                    <div class="text-xs mb-1">${categoryEmojis[q.category]}</div>
+                    <div class="text-sm mb-1">Q${index + 1}</div>
+                    <div class="text-lg">${String.fromCharCode(65 + q.answer)}</div>
+                `;
+                answerKey.appendChild(answerDiv);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            safetyScore = 0;
+            equipmentScore = 0;
+            positioningScore = 0;
+            professionalScore = 0;
+            safetyAnswered = 0;
+            equipmentAnswered = 0;
+            positioningAnswered = 0;
+            professionalAnswered = 0;
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["module_name", config.module_name || defaultConfig.module_name],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["creator_text", config.creator_text || defaultConfig.creator_text]
+                ])
+            });
+        }
+
+        onConfigChange(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae6d9acd70e257c',t:'MTc2NTgxMTI0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
